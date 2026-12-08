@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chat Messa</title>
+<style>
+:root{--g1:#075E45;--g2:#064B38;--g3:#10B96C;--bg:#F3F7F5;--soft:#E7F8EF;--tx:#172B25;--card:#fff;--mut:#5d716a;--bd:#dfe9e4;--in:#fff;--out:#d9fdd3;--chat:#efeae2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a16;--soft:#16352a;--tx:#e8f3ee;--card:#17251f;--mut:#9bb3a9;--bd:#26382f;--in:#202c27;--out:#144d37;--chat:#0b141a}}
+:root[data-theme="dark"]{--bg:#0f1a16;--soft:#16352a;--tx:#e8f3ee;--card:#17251f;--mut:#9bb3a9;--bd:#26382f;--in:#202c27;--out:#144d37;--chat:#0b141a}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0b3d2e;color:var(--tx);display:flex;justify-content:center}
+#app{width:100%;max-width:480px;height:100%;background:var(--bg);display:flex;flex-direction:column;position:relative;overflow:hidden}
+header{background:linear-gradient(160deg,var(--g1),var(--g2));color:#fff;padding:12px 16px 14px}
+.top{display:flex;align-items:center;gap:10px}.top h1{font-size:22px;flex:1}
+.logo{width:36px;height:36px}.ib{background:none;border:0;color:#fff;padding:6px;display:flex}
+.conn{margin-top:12px;background:rgba(16,185,108,.25);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:12px;display:flex;align-items:center;gap:12px;width:100%;color:#fff;text-align:left;font:inherit}
+.conn b{display:flex;align-items:center;gap:6px}.conn small{opacity:.9}.conn .t{flex:1}
+main{flex:1;overflow-y:auto;padding:14px 14px 18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.st{padding:10px 4px;text-align:center}.st svg{width:22px;height:22px;color:var(--g3)}.st b{display:block;font-size:19px;margin-top:4px}.st span{font-size:11px;color:var(--mut)}
+.agent{margin-top:12px;padding:12px;display:flex;align-items:center;gap:12px}
+.bot{width:56px;height:56px;border-radius:16px;background:var(--soft);display:grid;place-items:center;color:var(--g1);flex:none}.bot svg{width:34px;height:34px}
+.agent .t{flex:1}.agent h3{font-size:16px}.agent p{font-size:12.5px;color:var(--mut);margin-top:3px}.on{color:var(--g3);font-weight:700}
+.sw{width:52px;height:30px;border-radius:15px;background:#9aa7a1;border:0;position:relative;flex:none;transition:.2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw[aria-checked=true]{background:var(--g3)}.sw[aria-checked=true]::after{left:25px}
+h2{font-size:17px;margin:16px 2px 8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.qf{padding:14px 6px;text-align:center;font:inherit;font-size:13px;color:var(--tx);cursor:pointer}.qf svg{width:30px;height:30px;color:var(--g1);display:block;margin:0 auto 8px}
+.promo{margin-top:14px;padding:16px;display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#d5f3e6,#cfe8fb);border:0;color:#172B25;width:100%;text-align:left;font:inherit}
+.promo .t{flex:1}.promo b{font-size:19px;display:block}.promo span{font-size:13px}
+.go{width:36px;height:36px;border-radius:50%;background:var(--g1);color:#fff;display:grid;place-items:center}
+nav{display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 4px 8px}
+nav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font:inherit;font-size:11.5px;color:var(--mut);padding:6px 0;border-top:3px solid transparent;cursor:pointer}
+nav button svg{width:24px;height:24px}nav button.a{color:var(--g1);border-top-color:var(--g3);font-weight:600}
+:root[data-theme="dark"] nav button.a{color:var(--g3)}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.search{width:100%;padding:11px 14px;border-radius:24px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;margin-bottom:10px}
+.row{display:flex;gap:12px;align-items:center;padding:12px;margin-bottom:8px;cursor:pointer;width:100%;font:inherit;color:var(--tx);text-align:left}
+.av{width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--g1);display:grid;place-items:center;font-weight:700;flex:none}
+.row .t{flex:1;min-width:0}.row b{display:flex;justify-content:space-between}.row small{color:var(--mut);font-weight:400}
+.row p{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.badge{background:var(--g3);color:#fff;border-radius:10px;font-size:11px;padding:1px 7px;margin-left:6px}
+.tag{font-size:10.5px;background:var(--soft);color:var(--g1);border-radius:6px;padding:1px 6px;margin-left:6px}
+#chat{position:absolute;inset:0;background:var(--chat);display:none;flex-direction:column;z-index:5;padding-top:env(safe-area-inset-top,0px)}
+#chat.open{display:flex}#chat header{padding:10px 12px}
+#msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:78%;padding:8px 11px;border-radius:10px;font-size:15px;background:var(--in);align-self:flex-start;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.m.o{background:var(--out);align-self:flex-end}.m i{display:block;font-style:normal;font-size:10.5px;color:var(--mut);text-align:right;margin-top:2px}
+.comp{display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));align-items:center}
+.comp input{flex:1;border-radius:24px;border:0;padding:12px 16px;font:inherit;background:var(--card);color:var(--tx)}
+.mic{width:46px;height:46px;border-radius:50%;background:var(--g3);color:#fff;border:0;display:grid;place-items:center}
+.empty{text-align:center;padding:50px 20px;color:var(--mut)}.empty svg{width:48px;height:48px;color:var(--g3);margin-bottom:10px}
+.note{font-size:11.5px;color:var(--mut);text-align:center;margin-top:14px}
+#toast{position:absolute;left:16px;right:16px;bottom:84px;background:#172B25;color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:9}
+#toast.s{opacity:1}
+.pad{padding:12px}.in{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit;margin-bottom:8px}textarea.in{min-height:80px}
+.btn{background:var(--g1);color:#fff;border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:600;width:100%}
+.seg{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:14px}.seg button{flex:1;border:0;background:none;padding:9px;border-radius:10px;font:inherit;color:var(--tx)}.seg button.a{background:var(--g1);color:#fff}
+.li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}.x{background:none;border:0;color:var(--mut);font-size:18px;padding:4px 8px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin:6px 0}.chk input{width:auto}
+#splash{position:absolute;inset:0;background:linear-gradient(160deg,#075E45,#064B38);display:grid;place-items:center;z-index:20;animation:sp 2s forwards;pointer-events:none}
+@keyframes sp{0%,80%{opacity:1}100%{opacity:0;visibility:hidden}}@keyframes pp{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.pop{animation:pp .8s ease-out}.pop .logo{width:96px;height:96px}
+</style></head><body>
+<div id="app">
+<header id="hd"></header>
+<main id="mn"></main>
+<nav id="nv"></nav>
+<section id="chat"><header><div class="top"><button class="ib" id="bk" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div class="av" id="cav" style="width:38px;height:38px"></div><div style="flex:1"><b id="cnm"></b><br><small id="cst">online</small></div></div></header>
+<div id="msgs"></div>
+<div class="comp"><input id="inp" placeholder="Type a message…" autocomplete="off"><button class="mic" id="snd" aria-label="Send"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div></section>
+<div id="toast"></div>
+</div>
+<script>
+var P={
+chat:'<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>',
+check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+bot:'<rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 4v4M9 14h.01M15 14h.01M2 13v3M22 13v3"/>',
+file:'<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14a6 6 0 013.5 6"/>',
+bars:'<path d="M5 20v-6M12 20V8M19 20V4"/>',home:'<path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',
+crown:'<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',
+next:'<path d="M9 18l6-6-6-6"/>'};
+function I(n,s){return '<svg width="'+(s||24)+'" height="'+(s||24)+'" viewBox="0 0 24 24">'+P[n]+'</svg>'}
+var LOGO='<svg class="logo" viewBox="0 0 48 48" style="fill:none;stroke:none"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2be08a"/><stop offset="1" stop-color="#0a8f52"/></linearGradient></defs><path d="M24 4a20 20 0 11-9.8 37.4L5 44l2.8-8.6A20 20 0 0124 4z" fill="url(#lg)" stroke="#fff" stroke-width="2"/><path d="M31 18.5a9 9 0 100 11" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg>';
+var S={tab:'home',ai:true,filter:''};
+var CH=[{n:'Ahmed Khan',u:2,ai:1,t:'9:26 PM',m:[['i','Assalamualaikum!','9:22 PM'],['o','Waalaikum Assalam!','9:23 PM'],['i','Can you help me?','9:24 PM'],['o','Yes! How can I help you?','9:24 PM',1]]},
+{n:'Sara Ali',u:0,ai:1,t:'8:10 PM',m:[['i','What are your business hours?','8:09 PM'],['o','We are open 9 AM to 6 PM, Monday to Saturday.','8:10 PM',1]]},
+{n:'Bilal Ahmed',u:1,ai:0,t:'Yesterday',m:[['i','I need to speak with a person please.','Yesterday']]},
+{n:'Fatima Noor',u:0,ai:1,t:'Yesterday',m:[['i','Thanks for the quick reply!','Yesterday']]}];
+var FE=[['Auto Reply Rules','chat'],['AI Chatbot Assistant','bot'],['Reply with Media','file'],['Schedule Messages','clock'],['Multi-Number Support','users'],['Analytics','bars']];
+var NV=[['home','Home','home'],['chats','Chats','chat'],['ai','AI Agent','bot'],['analytics','Analytics','bars'],['settings','Settings','gear']];
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('s');clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove('s')},2200)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function go(t){S.tab=t;draw()}
+function draw(){
+ var hd=document.getElementById('hd'),mn=document.getElementById('mn'),h='';
+ if(S.tab==='home'){
+  hd.innerHTML='<div class="top">'+LOGO+'<h1>Chat Messa</h1>'+TBB+'</div><button class="conn" onclick="go(\'wa\')"><span class="logo" style="display:grid;place-items:center;background:#25d366;border-radius:50%;color:#fff">'+I('phone',20)+'</span><span class="t">'+CONNH()+'</span>'+I('next',22)+'</button>';
+  var st=STATS();
+  h='<div class="stats">'+st.map(function(x){return '<div class="card st">'+I(x[0],22)+'<b>'+x[1]+'</b><span>'+x[2]+'</span></div>'}).join('')+'</div>';
+  h+='<div class="card agent"><div class="bot">'+I('bot',34)+'</div><div class="t"><h3>AI Agent Status</h3><p>Your AI Agent is <span class="on" id="ast">'+(S.ai?'Active':'Inactive')+'</span></p><p>'+(S.ai?'Automatically replying to messages':'Replies are paused')+'</p></div><button class="sw" role="switch" aria-checked="'+S.ai+'" aria-label="Toggle AI agent" onclick="S.ai=!S.ai;draw();toast(S.ai?\'AI Agent enabled\':\'AI Agent disabled\')"></button></div>';
+  h+='<h2>Quick Features</h2><div class="grid">'+FE.map(function(f,i){return '<button class="card qf" onclick="go(\''+FT[i]+'\')">'+I(f[1],30)+f[0]+'</button>'}).join('')+'</div>';
+  h+='<button class="card promo" onclick="toast(\'Promo is just a banner\')"><span class="t"><b>Boost Your Business</b><span>Let Chat Messa handle the rest!</span></span><span class="go">'+I('next',20)+'</span></button>';
+  h+=EXTRA()+'<p class="note">Preview with sample data. Real numbers appear once the backend is connected.</p>';
+ }else if(S.tab==='chats'){
+  hd.innerHTML='<div class="top">'+LOGO+'<h1>Chats</h1></div>';
+  var l=CH.filter(function(c){return c.n.toLowerCase().indexOf(S.filter)>-1});
+  h='<button class="btn" style="margin-bottom:10px" data-t="newchat" onclick="go(this.dataset.t)">+ New chat</button><input class="search" id="sq" placeholder="Search conversations" value="'+esc(S.filter)+'">'+(l.length?l.map(function(c){var i=CH.indexOf(c),lm=c.m[c.m.length-1]||['','No messages yet'];
+   return '<button class="card row" onclick="openChat('+i+')"><div class="av">'+c.n[0]+'</div><div class="t"><b><span>'+esc(c.n)+(c.ai?'<span class="tag">AI</span>':'<span class="tag">Human</span>')+'</span><small>'+c.t+'</small></b><p>'+esc(lm[1])+'</p></div>'+(c.u?'<span class="badge">'+c.u+'</span>':'')+'</button>'}).join(''):'<div class="empty">No conversations found</div>');
+ }else{
+  var r=SCR(S.tab);
+  hd.innerHTML=r[0];
+  h=r[1];
+ }
+ mn.innerHTML=h;
+ document.getElementById('nv').innerHTML=NV.map(function(n){return '<button class="'+(S.tab===n[0]?'a':'')+'" onclick="go(\''+n[0]+'\')">'+I(n[2],24)+n[1]+'</button>'}).join('');
+ var q=document.getElementById('sq');if(q)q.oninput=function(){S.filter=q.value.toLowerCase();var p=q.selectionStart;draw();var q2=document.getElementById('sq');q2.focus();q2.setSelectionRange(p,p)};
+}
+var cur=0;
+function msgs(){var c=CH[cur];document.getElementById('msgs').innerHTML=c.m.map(function(m){return '<div class="m '+(m[0]==='o'?'o':'')+'">'+esc(m[1])+'<i>'+(m[3]?'AI · ':'')+m[2]+(m[0]==='o'?' ✓✓':'')+'</i></div>'}).join('');var e=document.getElementById('msgs');e.scrollTop=e.scrollHeight}
+function openChat(i){cur=i;CH[i].u=0;document.getElementById('cnm').textContent=CH[i].n;document.getElementById('cav').textContent=CH[i].n[0];document.getElementById('chat').classList.add('open');msgs()}
+document.getElementById('bk').onclick=function(){document.getElementById('chat').classList.remove('open');draw()};
+function send(){var v=document.getElementById('inp');var t=v.value.trim();if(!t)return;CH[cur].m.push(['o',t,'Now']);CH[cur].ai=0;v.value='';msgs()}
+document.getElementById('snd').onclick=send;
+document.getElementById('inp').onkeydown=function(e){if(e.key==='Enter')send()};
+var FT=['rules','ai','media','sched','numbers','analytics'];
+P.bell='<path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"/>';P.moon='<path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/>';P.back='<path d="M15 18l-6-6 6-6"/>';
+var TBB='<button class="ib" onclick="go(\'notif\')" aria-label="Notifications">'+I('bell',24)+'</button><button class="ib" onclick="thm()" aria-label="Light or dark mode">'+I('moon',24)+'</button>';
+function thm(){var r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark'}
+function TB(t,b){return '<div class="top">'+(b?'<button class="ib" onclick="go(\''+b+'\')" aria-label="Back">'+I('back',26)+'</button>':LOGO)+'<h1>'+t+'</h1>'+TBB+'</div>'}
+function EXTRA(){return '<button class="card promo" style="background:linear-gradient(120deg,#fff3c4,#ffd98a)" onclick="go(\'pro\')"><span class="t"><b>Upgrade to Pro &amp; Team</b><span>1-day free trial on your first number</span></span><span class="go">'+I('next',20)+'</span></button><button class="card promo" style="background:var(--soft);color:var(--tx)" onclick="go(\'guide\')"><span class="t"><b>App Guide</b><span>How to run the full app</span></span><span class="go">'+I('next',20)+'</span></button>'}
+var D={rules:[{k:'price',r:'Our prices start from PKR 500.'}],med:[],sch:[],calls:[],nums:[{p:'+92 300 1234567',s:'Connected'}],sub:'chat',lang:'Auto',ho:true,inCall:true,pay:null,step:1,m:'',own:['Payment: Solo 1 Month (TID 4471)','WhatsApp number: +92 311 0000000']};
+var AC={Easypaisa:'03420414013',NayaPay:'PK58NAYA1234503041711077',SadaPay:'PK76SADA0000003420414013'};
+function V(id){return document.getElementById('f_'+id).value.trim()}
+function L(a,f){return a.length?a.map(f).join(''):'<p class="note">Nothing yet</p>'}
+function add(a,o){a.push(o);draw()}function del(a,i){a.splice(i,1);draw()}
+function sec(t,b){return '<h2>'+t+'</h2><div class="card pad">'+b+'</div>'}
+function f(id,ph,v,ta){return ta?'<textarea class="in" id="f_'+id+'" placeholder="'+ph+'">'+(v||'')+'</textarea>':'<input class="in" id="f_'+id+'" placeholder="'+ph+'" value="'+(v||'')+'">'}
+function bt(t,c){return '<button class="btn" onclick="'+c+'">'+t+'</button>'}
+function li(t,s,c){return '<div class="li"><div><b>'+esc(t)+'</b><br><small>'+esc(s)+'</small></div><button class="x" onclick="'+c+'" aria-label="Delete">✕</button></div>'}
+function rw(t){return '<button class="card row" onclick="toast(\''+t+' comes with the backend\')"><div class="t"><b><span>'+t+'</span></b></div>'+I('next',20)+'</button>'}
+function pl(x){return '<button class="card row" onclick="D.pay=\''+x[0]+'\';D.step=1;draw()"><div class="t"><b><span>'+x[0]+'</span><small>'+x[1]+'</small></b></div>'+I('next',20)+'</button>'}
+function ar(){var k=V('rk'),r=V('rr');if(!k||!r)return toast('Enter keyword and reply');add(D.rules,{k:k,r:r})}
+function am(){var x=document.getElementById('f_mf').files[0];if(!x)return toast('Choose a file');add(D.med,{n:x.name,c:V('mc')})}
+function sm(){var n=V('sn'),t=V('stm'),m=V('smg');if(!n||!t||!m)return toast('Fill all fields');add(D.sch,{n:n,t:t.replace('T',' '),m:m})}
+function sc(){var n=V('cn'),t=V('ct'),q=V('cq');if(!n||!t||!q)return toast('Fill number, time and prompt');add(D.calls,{n:n,t:t.replace('T',' '),q:q})}
+function fb(){add(D.nums,{p:'New number',s:'Pending admin approval'});toast('Preview only: real Facebook login needs the backend')}
+function sp(){if(!V('sa')||!V('tid'))return toast('Enter account and TID');D.step=3;draw()}
+function ow(i,a){D.own.splice(i,1);draw();toast(a)}
+function tst(){var q=V('tq').toLowerCase(),r=D.rules.filter(function(x){return q.indexOf(x.k.toLowerCase())>-1})[0];document.getElementById('tr').textContent='Simulated reply: '+(r?r.r:(D.ho?'I will connect you with a human agent.':'Sorry, I do not have that information.'))}
+function payUI(){if(D.step===1)return sec('Step 1: Send payment for '+D.pay,Object.keys(AC).map(function(k){return '<button class="card row" onclick="D.m=\''+k+'\';D.step=2;draw()"><div class="t"><b><span>'+k+'</span></b><p>'+AC[k]+' · Ahmed Ali</p></div></button>'}).join('')+'<p class="note">Send the amount, then tap the method you used.</p>');
+ if(D.step===2)return sec('Step 2: Confirm ('+D.m+')',f('sa','Your sender account')+f('tid','Transaction ID (TID)')+bt('Submit for approval','sp()'));
+ return sec('Waiting','Your payment is waiting for admin approval.')}
+function SCR(t){var h='';
+ if(t==='ai'){h='<div class="seg"><button class="'+(D.sub==='chat'?'a':'')+'" onclick="D.sub=\'chat\';draw()">Chat AI</button><button class="'+(D.sub==='call'?'a':'')+'" onclick="D.sub=\'call\';draw()">Call AI</button></div>';
+  if(D.sub==='chat')h+=sec('Instructions',f('ins','Example: You are the assistant of my shop. Answer only from approved info.','',1)+'<select class="in" onchange="D.lang=this.value">'+['Auto','English','Urdu','Roman Urdu','Arabic'].map(function(x){return '<option'+(x===D.lang?' selected':'')+'>'+x+'</option>'}).join('')+'</select><label class="chk"><input type="checkbox" '+(D.ho?'checked':'')+' onchange="D.ho=this.checked"> Hand over to a human when AI is unsure</label>')+sec('Welcome &amp; Away Messages',f('wm','Welcome message','Assalamualaikum! Welcome.')+f('am','Away message','We are away. We will reply soon.')+bt('Save','toast(\'Saved (preview only)\')'))+sec('Test AI Reply',f('tq','Type a customer message')+bt('Test','tst()')+'<p class="note" id="tr"></p>')+'<button class="card row" onclick="go(\'rules\')" style="margin-top:10px"><div class="t"><b><span>Auto Reply Rules</span></b></div>'+I('next',20)+'</button>';
+  else h+=sec('Incoming Calls','<label class="chk"><input type="checkbox" '+(D.inCall?'checked':'')+' onchange="D.inCall=this.checked"> AI answers incoming calls</label>'+f('cp','Call prompt: what the AI should say. It returns the caller Salam, listens, understands, then answers only from this prompt.','',1)+bt('Save call prompt','toast(\'Saved (preview only)\')'))+sec('Schedule Outgoing Call',f('cn','Phone number')+'<input class="in" id="f_ct" type="datetime-local">'+f('cq','Prompt for this call','',1)+bt('Schedule call','sc()'))+sec('Scheduled Calls',L(D.calls,function(c,i){return li(c.n+' · '+c.t,c.q,'del(D.calls,'+i+')')}))+'<p class="note">Real voice calls need a phone and voice provider (backend stage).</p>';
+  return [TB('AI Agent'),h]}
+ if(t==='rules')return [TB('Auto Reply Rules','home'),sec('New Rule',f('rk','Keyword (e.g. price)')+f('rr','Reply')+bt('Add rule','ar()'))+sec('Rules',L(D.rules,function(r,i){return li(r.k,r.r,'del(D.rules,'+i+')')}))];
+ if(t==='media')return [TB('Reply with Media','home'),sec('Add File','<input class="in" id="f_mf" type="file" accept="image/*,video/*,audio/*,.pdf">'+f('mc','Caption')+bt('Save to library','am()'))+sec('Library',L(D.med,function(m,i){return li(m.n,m.c||'No caption','del(D.med,'+i+')')}))];
+ if(t==='sched')return [TB('Schedule Messages','home'),sec('New Message',f('sn','Recipient number')+'<input class="in" id="f_stm" type="datetime-local">'+f('smg','Message','',1)+bt('Schedule','sm()'))+sec('Scheduled',L(D.sch,function(s,i){return li(s.n+' · '+s.t,s.m,'del(D.sch,'+i+')')}))];
+ if(t==='numbers')return [TB('Multi-Number Support','home'),sec('Numbers',L(D.nums,function(n){return '<div class="li"><b>'+n.p+'</b><small>'+n.s+'</small></div>'}))+'<div style="margin-top:10px">'+bt('Continue with Facebook &amp; Auto-Setup','fb()')+'</div>'];
+ if(t==='analytics')return [TB('Analytics'),sec('Sample numbers',['Total chats|2,800','AI-handled|2,744','Human-handled|56','Scheduled sent|312'].map(function(x){x=x.split('|');return '<div class="li"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join(''))+'<p class="note">Real analytics come from the database.</p>'];
+ if(t==='pro'){h=D.pay?payUI():'';h+=sec('Free Trial','Your first WhatsApp number gets 1 day free.')+'<h2>Solo Pro</h2>'+[['1 Month','PKR 600 ($2)'],['3 Months','PKR 1,500 ($5, 17% off)'],['6 Months','PKR 2,700 ($9, 25% off)'],['1 Year','PKR 4,800 ($16, 33% off)']].map(pl).join('')+'<h2>Team Pro</h2>'+[['Team Starter (2-3 members)','PKR 1,800/mo ($6)'],['Team Growth (4-6 members)','PKR 3,200/mo ($11)'],['Team Agency (7-10 members)','PKR 4,800/mo ($16)']].map(pl).join('')+sec('Invite &amp; Earn','Your link: chatmessa.app/i/YOURCODE<br>1 invite = 7 days, 3 = 14 days, 10 = 40 days free. Invited users must stay active 10+ days.');return [TB('Pro &amp; Team','home'),h]}
+ if(t==='owner')return [TB('Owner Access','settings'),sec('Pending Approvals',L(D.own,function(o,i){return '<div class="li"><b>'+o+'</b><span><button class="x" onclick="ow('+i+',\'Approved\')">✔</button><button class="x" onclick="ow('+i+',\'Rejected\')">✖</button></span></div>'}))+sec('Owner Settings','Edit receiving accounts, Meta API and Webhook (backend stage).')+'<p class="note">Hidden from normal users in the live version.</p>'];
+ if(t==='guide')return [TB('App Guide','home'),sec('How to connect your WhatsApp','1. Create your account.<br>2. Tap Continue with Facebook &amp; Auto-Setup.<br>3. Enter your WhatsApp number.<br>4. Type the 6-digit code you receive.<br>5. Done. Your IDs and access token are created for you. Copy and save them from the WhatsApp Connection page.')];
+ return [TB('Settings'),['Business Profile','Webhook Configuration','AI Provider','Security'].map(rw).join('')+'<button class="card row" onclick="go(\'owner\')"><div class="t"><b><span>App Owner Access</span></b></div>'+I('next',20)+'</button><button class="card row" onclick="go(\'guide\')"><div class="t"><b><span>App Guide</span></b></div>'+I('next',20)+'</button>']}
+var spl=document.createElement('div');spl.id='splash';spl.innerHTML='<div style="text-align:center;color:#fff"><div class="pop" style="width:96px;margin:auto">'+LOGO+'</div><h1 style="margin-top:14px">Chat Messa</h1><p style="opacity:.85;margin-top:4px">Connect · Automate · Grow</p></div>';document.getElementById('app').appendChild(spl);
+var _k='cm_state_v2';
+try{var s0=JSON.parse(localStorage.getItem(_k)||'null');if(s0){Object.assign(D,s0.D);if(s0.CH)CH=s0.CH;S.ai=s0.ai!==false}}catch(e){}
+CH.forEach(function(c){c.m.forEach(function(m){if(m[3]===1)m[3]='AI'})});
+D.v=D.v||{};D.kb=D.kb||[];D.team=D.team||[];D.nt=D.nt||[];if(!D.trial)D.trial=Date.now()+864e5;
+function sv(){try{localStorage.setItem(_k,JSON.stringify({D:D,CH:CH,ai:S.ai}))}catch(e){}}
+var _d=draw;draw=function(){_d();sv()};
+function nowT(){return new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+function nt(t){D.nt.unshift(nowT()+' \u00b7 '+t)}
+function R(t,tab){return '<button class="card row" data-t="'+tab+'" onclick="go(this.dataset.t)"><div class="t"><b><span>'+t+'</span></b></div>'+I('next',20)+'</button>'}
+function f(id,ph,v,ta){var w=D.v[id];v=esc(String(w!==undefined?w:(v||'')));return ta?'<textarea class="in" id="f_'+id+'" placeholder="'+ph+'">'+v+'</textarea>':'<input class="in" id="f_'+id+'" placeholder="'+ph+'" value="'+v+'">'}
+function svf(){var X=['key','tok','fbn','sa','tid','tq','rk','rr','cn','cq','sn','smg','nm','np','mc','tmail','tc','appid','waba','pid','bn'];document.querySelectorAll('[id^=f_]').forEach(function(e){var k=e.id.slice(2);if(X.indexOf(k)<0&&e.type!=='file'&&e.type!=='datetime-local')D.v[k]=e.value});sv();toast('Saved')}
+var SW=/[^a-z0-9\u0600-\u06ff ]/g;
+function know(q){var w=q.toLowerCase().replace(SW,' ').split(' ').filter(function(x){return x.length>3});if(!w.length)return '';var v=D.v,src=[v.bdesc,v.bhours&&('Business hours: '+v.bhours),v.bprod,v.bprice&&('Prices: '+v.bprice),v.bfaq,v.bpol].concat(D.kb.map(function(d){return d.t})).join('\n').split(/\n|\. /),best='',bs=0;src.forEach(function(s){if(!s)return;var l=s.toLowerCase(),n=w.filter(function(x){return l.indexOf(x)>-1}).length;if(n>bs){bs=n;best=s}});return bs?best.trim():''}
+function away(){var a=+D.v.hf,b=+D.v.ht;if(!a&&!b)return false;var h=new Date().getHours();return !(h>=a&&h<b)}
+function bot(c,t){var l=t.toLowerCase().trim(),first=!c.m.some(function(m){return m[0]==='o'});
+ for(var i=0;i<D.rules.length;i++){var r=D.rules[i];if(r.off)continue;var ks=r.k.toLowerCase().split(',').map(function(x){return x.trim()});if(ks.some(function(x){return x&&(r.t==='exact'?l===x:l.indexOf(x)>-1)}))return {t:r.r,x:'Rule',media:r.media}}
+ if(first&&D.v.wm)return {t:D.v.wm,x:'Welcome'};
+ if(away()&&D.v.am)return {t:D.v.am,x:'Away'};
+ if(!S.ai)return null;
+ var k=know(t);if(k)return {t:k,x:'AI'};
+ return D.ho?{t:'I am not sure about this. I will connect you with a human agent.',x:'AI',h:1}:{t:'Sorry, I do not have that information.',x:'AI'}}
+function msgs(){var c=CH[cur];document.getElementById('msgs').innerHTML=c.m.map(function(m){return '<div class="m '+(m[0]==='o'?'o':'')+'">'+esc(m[1])+(m[4]?'<small>Attachment: '+esc(m[4])+'</small>':'')+'<i>'+(m[3]?m[3]+' \u00b7 ':'')+m[2]+(m[0]==='o'?' \u2713\u2713':'')+'</i></div>'}).join('');var e=document.getElementById('msgs');e.scrollTop=e.scrollHeight}
+function send(){var v=document.getElementById('inp'),t=v.value.trim();if(!t)return;var c=CH[cur];v.value='';
+ if(D.cust){c.m.push(['i',t,nowT()]);nt('New message from '+c.n);var r=c.ai?bot(c,t):null;if(r){c.m.push(['o',r.t,nowT(),r.x]);if(r.media)c.m.push(['o','',nowT(),r.x,r.media]);if(r.h){c.ai=0;nt(c.n+' needs a human agent');upTk()}}}
+ else{c.m.push(['o',t,nowT()]);c.ai=0;upTk()}
+ msgs();sv()}
+var cpb=document.querySelector('.comp');cpb.insertAdjacentHTML('afterbegin','<button class="x" id="who" style="font-size:12px;border:1px solid var(--bd);border-radius:12px;color:var(--tx)">As: Me</button><label class="x" style="cursor:pointer;color:var(--tx)">+<input type="file" id="att" hidden></label>');
+document.getElementById('who').onclick=function(){D.cust=!D.cust;this.textContent=D.cust?'As: Customer':'As: Me'};
+document.getElementById('att').onchange=function(){var x=this.files[0];if(x){CH[cur].m.push(['o','',nowT(),'',x.name]);msgs();sv()}};
+document.querySelector('#chat .top').insertAdjacentHTML('beforeend','<button class="x" id="tk" style="color:#fff;font-size:12px;border:1px solid #fff;border-radius:10px"></button>');
+function upTk(){document.getElementById('tk').textContent=CH[cur].ai?'Take over':'Hand to AI'}
+document.getElementById('tk').onclick=function(){CH[cur].ai=CH[cur].ai?0:1;upTk();toast(CH[cur].ai?'AI is handling this chat':'You are handling this chat');sv()};
+var _o=openChat;openChat=function(i){_o(i);upTk()};
+document.getElementById('snd').onclick=send;document.getElementById('inp').onkeydown=function(e){if(e.key==='Enter')send()};
+function STATS(){var o=0,a=0;CH.forEach(function(c){c.m.forEach(function(m){if(m[0]==='o'){o++;if(m[3])a++}})});return [['chat',''+CH.length,'Total Chats'],['check',(o?Math.round(a*100/o):0)+'%','Auto Reply'],['bolt',a?'<1s':'\u2014','Avg Response'],['star','\u2014','Satisfaction']]}
+function CONNH(){var n=D.nums[0];if(!n)return '<b>WhatsApp Not Connected</b><small>Tap to connect</small>';var ok=n.s==='Connected';return '<b>WhatsApp '+n.s+(ok?' <span style="color:#7dffb4">'+I('check',18)+'</span>':'')+'</b><small>'+esc(n.p)+'</small>'}
+function ar(){var k=V('rk'),r=V('rr');if(!k||!r)return toast('Enter keywords and reply');add(D.rules,{k:k,r:r,t:V('rt'),media:V('rm')})}
+function sm(){var n=V('sn'),t=V('stm'),m=V('smg');if(!n||!t||!m)return toast('Fill all fields');add(D.sch,{n:n,at:t,t:t.replace('T',' ')+' \u00b7 Pending',m:m})}
+function sc(){var n=V('cn'),t=V('ct'),q=V('cq');if(!n||!t||!q)return toast('Fill number, time and prompt');add(D.calls,{n:n,at:t,t:t.replace('T',' ')+' \u00b7 Pending',q:q})}
+function fb(){var n=V('fbn');if(!/^\+\d{10,15}$/.test(n))return toast('Enter number like +923001234567');add(D.nums,{p:n,s:'Pending admin approval'});D.own.push('WhatsApp number: '+n);nt('Number '+n+' sent for approval')}
+function wv(){var p=V('pid'),b=V('bn'),t=V('tok');if(!/^\d{5,}$/.test(p))return toast('Phone Number ID must be digits');if(!/^\+\d{10,15}$/.test(b))return toast('Number like +923001234567');if(t.length<20)return toast('Access token looks too short');D.nums.push({p:b,s:'Pending admin approval'});D.own.push('WhatsApp number: '+b);D.v.pid=p;document.getElementById('f_tok').value='';nt('Number '+b+' sent for approval');draw();toast('Format OK. Real check with Meta needs the backend.')}
+function sp(){if(!V('sa')||!V('tid'))return toast('Enter account and TID');D.own.push('Payment: '+D.pay+' (TID '+V('tid')+')');nt('Payment submitted');D.step=3;draw()}
+function ow(i,a){var o=D.own.splice(i,1)[0],ok=a==='Approved';if(/^Payment/.test(o)&&ok){D.plan=(o.match(/Payment: (.*) \(TID/)||[])[1];D.pay=null}else if(/^WhatsApp number: /.test(o)){var p=o.slice(17);D.nums.forEach(function(n){if(n.p===p)n.s=ok?'Connected':'Rejected'})}nt(o+' '+a);draw();toast(a)}
+function tg(i){D.nums[i].s=D.nums[i].s==='Connected'?'Disconnected':'Connected';draw()}
+function tlim(){var p=D.plan||'';return /Agency/.test(p)?10:/Growth/.test(p)?6:/Starter/.test(p)?3:1}
+function tm(){var e=V('tmail');if(e.indexOf('@')<0)return toast('Enter a valid email');if(D.team.length+1>=tlim())return toast('Team limit reached for your plan');add(D.team,{e:e})}
+function kf(){var x=document.getElementById('f_kf').files[0];if(!x)return toast('Choose a TXT file');var r=new FileReader();r.onload=function(){add(D.kb,{n:x.name,t:String(r.result).slice(0,20000)})};r.readAsText(x)}
+function nc(){var n=V('nm'),p=V('np');if(!n)return toast('Enter a name');CH.unshift({n:n,p:p,u:0,ai:1,t:'Now',m:[]});go('chats')}
+function tcall(){var q=V('tc'),g=/salam|assalam|hello|hi/i.test(q)?'Walaikum Assalam! ':'',k=know(q);document.getElementById('tcr').textContent='Simulated call reply: '+g+(k||D.v.cp||'Please leave your message.')}
+function cpl(){try{navigator.clipboard.writeText('https://chatmessa.app/i/YOURCODE');toast('Invite link copied')}catch(e){toast('Copy not allowed here')}}
+function clr(){try{localStorage.removeItem(_k)}catch(e){}location.reload()}
+var _S=SCR;SCR=function(t){var r;
+ if(t==='wa')return WA();
+ if(t==='wa0')return [TB('WhatsApp Connection','home'),sec('Cloud API Credentials',f('appid','Meta App ID')+f('waba','WhatsApp Business Account ID')+f('pid','Phone Number ID')+f('bn','Business WhatsApp number (+92...)')+f('tok','Permanent Access Token')+f('gv','Graph API version','v21.0')+bt('Validate &amp; add number','wv()')+'<p class="note">Preview checks the format only. Real validation with Meta runs on the backend, and the token is never kept in the browser.</p>')+sec('Numbers',L(D.nums,function(n,i){var on=n.s==='Connected';return '<div class="li"><div><b>'+esc(n.p)+'</b><br><small>'+n.s+'</small></div><button class="x" style="font-size:13px" onclick="tg('+i+')">'+(on?'Disconnect':'Reconnect')+'</button></div>'}))+sec('Webhook',R('Open webhook settings','webhook'))];
+ if(t==='notif')return [TB('Notifications','home'),sec('Recent',L(D.nt,function(x){return '<div class="li">'+esc(x)+'</div>'})+bt('Clear','D.nt=[];draw()'))];
+ if(t==='newchat')return [TB('New Chat','chats'),sec('Customer',f('nm','Customer name')+f('np','Phone number')+bt('Create chat','nc()'))];
+ if(t==='profile')return [TB('Business Profile','settings'),sec('Business',f('bname','Business name')+f('bdesc','Description','',1)+f('bmail','Email')+f('bweb','Website')+f('bhours','Hours text e.g. Mon-Sat 9 to 6')+f('hf','Opening hour (0-23)')+f('ht','Closing hour (0-23)'))+sec('Products &amp; Pricing',f('bprod','Products and services','',1)+f('bprice','Pricing','',1))+sec('FAQ &amp; Policies',f('bfaq','Frequently asked questions','',1)+f('bpol','Policies','',1)+bt('Save','svf()'))];
+ if(t==='kb')return [TB('Knowledge Base','settings'),sec('Add Document','<input class="in" id="f_kf" type="file" accept=".txt,.md,.csv">'+bt('Upload','kf()')+'<p class="note">Preview reads TXT, MD and CSV. PDF and DOCX need the backend. The AI searches these before answering.</p>')+sec('Documents',L(D.kb,function(d,i){return li(d.n,d.t.length+' characters','del(D.kb,'+i+')')}))];
+ if(t==='webhook')return [TB('Webhook','settings'),sec('Meta Webhook','<small>Callback URL</small><div class="in">https://YOUR-DOMAIN/webhook</div>'+f('vt','Verify token')+bt('Generate token','D.v.vt=Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);draw()')+bt('Save','svf()')+'<p class="note">Status: not verified. Meta verifies it once the backend is online.</p>')];
+ if(t==='aiprov')return [TB('AI Provider','settings'),sec('OpenAI',f('prov','Provider','OpenAI')+f('model','Model','gpt-4o-mini')+f('key','API key (kept on the server, not saved here)')+bt('Save','svf()'))];
+ if(t==='security')return [TB('Security','settings'),sec('Account','Passwords are hashed, sessions use secure cookies, and tokens are encrypted on the backend.')+sec('Preview data',bt('Clear all preview data','clr()'))];
+ if(t==='team')return [TB('Team','pro'),sec('Members ('+(D.team.length+1)+' of '+tlim()+')',f('tmail','Member email')+bt('Add member','tm()')+L(D.team,function(m,i){return li(m.e,'Agent','del(D.team,'+i+')')}))];
+ if(t==='rules')return [TB('Auto Reply Rules','home'),sec('New Rule',f('rk','Keywords, separated by commas')+f('rr','Reply')+'<select class="in" id="f_rt"><option value="partial">Partial match</option><option value="exact">Exact match</option></select><select class="in" id="f_rm"><option value="">No media</option>'+D.med.map(function(m){return '<option>'+esc(m.n)+'</option>'}).join('')+'</select>'+bt('Add rule','ar()')+'<p class="note">Rules run top to bottom and the first match wins, so the AI never sends a second reply.</p>')+sec('Rules',L(D.rules,function(r,i){return '<div class="li"><div><b>'+esc(r.k)+'</b> <small>'+(r.t||'partial')+(r.media?' + '+esc(r.media):'')+'</small><br><small>'+esc(r.r)+'</small></div><span><button class="x" style="font-size:12px" onclick="D.rules['+i+'].off=!D.rules['+i+'].off;draw()">'+(r.off?'Off':'On')+'</button><button class="x" onclick="del(D.rules,'+i+')">\u2715</button></span></div>'}))];
+ if(t==='analytics'){var inn=0,out=0,ai=0;CH.forEach(function(c){c.m.forEach(function(m){if(m[0]==='i')inn++;else{out++;if(m[3])ai++}})});var aic=CH.filter(function(c){return c.ai}).length,sd=D.sch.filter(function(s){return s.done}).length;return [TB('Analytics'),sec('Overview',[['Conversations',CH.length],['Incoming messages',inn],['Outgoing messages',out],['AI-handled chats',aic],['Human-handled chats',CH.length-aic],['Auto reply rate',(out?Math.round(ai*100/out):0)+'%'],['Scheduled sent / pending',sd+' / '+(D.sch.length-sd)],['Scheduled calls',D.calls.length],['Active rules',D.rules.filter(function(r){return !r.off}).length],['Media files',D.med.length],['Knowledge documents',D.kb.length]].map(function(x){return '<div class="li"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join(''))]}
+ if(t==='settings')return [TB('Settings'),R('WhatsApp Connection','wa')+R('Business Profile','profile')+R('Knowledge Base','kb')+R('Webhook','webhook')+R('AI Provider','aiprov')+R('Team','team')+R('Security','security')+R('App Owner Access','owner')+R('App Guide','guide')];
+ r=_S(t);
+ if(t==='numbers')r[1]=r[1].replace('<div style="margin-top:10px">','<div style="margin-top:10px">'+f('fbn','Business number (+92...)'));
+ if(t==='ai'){r[1]=r[1].replace(/toast\('Saved \(preview only\)'\)/g,'svf()');if(D.sub==='call')r[1]+=sec('Test Incoming Call',f('tc','What the caller says, e.g. Assalamualaikum')+bt('Simulate','tcall()')+'<p class="note" id="tcr"></p>')}
+ if(t==='pro'){var left=Math.max(0,Math.ceil((D.trial-Date.now())/36e5));r[1]='<div class="card pad" style="margin-bottom:6px"><b>Plan: '+(D.plan||'Free trial')+'</b><br><small>'+(D.plan?'Active':'Trial hours left: '+left)+'</small></div>'+r[1]+R('Manage Team','team')+bt('Copy invite link','cpl()')}
+ return r};
+setInterval(function(){var n=Date.now(),ch=0;D.sch.forEach(function(s){if(!s.done&&s.at&&new Date(s.at).getTime()<=n){s.done=1;s.t=s.at.replace('T',' ')+' \u00b7 Sent';var c=CH.filter(function(x){return x.p===s.n})[0];if(!c){c={n:s.n,p:s.n,u:0,ai:1,t:'Now',m:[]};CH.unshift(c)}c.m.push(['o',s.m,nowT(),'Scheduled']);nt('Scheduled message sent to '+s.n);ch=1}});D.calls.forEach(function(s){if(!s.done&&s.at&&new Date(s.at).getTime()<=n){s.done=1;s.t=s.at.replace('T',' ')+' \u00b7 Called (simulated)';nt('AI call to '+s.n+' done (simulated)');ch=1}});var a=document.activeElement;if(ch&&!(a&&/INPUT|TEXTAREA/.test(a.tagName)))draw()},10000);
+function rd(n){var s='';while(s.length<n)s+=Math.floor(Math.random()*10);return s}
+function cp(v){try{navigator.clipboard.writeText(v);toast('Copied')}catch(e){toast('Copy not allowed here')}}
+function cb(l,v){return '<div class="li"><small>'+l+'</small><span><code style="font-size:12px">'+esc(l==='Access token'?v.slice(0,8)+'...':v)+'</code><button class="x" style="font-size:12px" data-v="'+esc(v)+'" onclick="cp(this.dataset.v)">Copy</button></span></div>'}
+function fb(){D.fs=0;go('wa')}
+function fs1(){var n=V('fbn');if(!/^\+\d{10,15}$/.test(n))return toast('Enter number like +923001234567');D.pn=n;D.fs=2;draw()}
+function fs2(){if(!/^\d{6}$/.test(V('otp')))return toast('Enter the 6-digit code');var k=Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);D.nums.push({p:D.pn,s:'Pending admin approval',cr:{'App ID':rd(15),'WABA ID':rd(15),'Phone Number ID':rd(15),'Access token':'EAA'+k}});D.own.push('WhatsApp number: '+D.pn);nt('Number '+D.pn+' set up, waiting for approval');D.fs=0;draw();toast('Setup finished. Sample IDs shown in preview.')}
+function ca(){var n=V('an'),b=V('ab'),e=V('ae'),p=document.getElementById('f_apw').value;if(!n||e.indexOf('@')<1||p.length<8)return toast('Enter name, valid email and 8+ character password');D.acct={n:n,b:b,e:e};if(b)D.v.bname=b;D.fs=1;go('wa')}
+function WA(){var s=D.fs||0,h='';
+ if(s===0)h=sec('Connect WhatsApp','Continue with Facebook. Your number is verified with a code and the connection is set up for you. No keys to type.')+bt('Continue with Facebook &amp; Auto-Setup','D.fs=1;draw()');
+ else if(s===1)h=sec('Step 1: Facebook and your number','<small>Facebook login (simulated in preview)</small>'+f('fbn','Your WhatsApp number (+92...)')+bt('Send code','fs1()'));
+ else h=sec('Step 2: Enter the code','A 6-digit code is sent to '+esc(D.pn||'')+'.'+f('otp','6-digit code')+bt('Verify &amp; connect','fs2()'));
+ h+=sec('Your numbers',L(D.nums,function(n,i){var on=n.s==='Connected';return '<div style="border-bottom:1px solid var(--bd);padding:8px 0"><div class="li" style="border:0"><div><b>'+esc(n.p)+'</b><br><small>'+n.s+'</small></div><button class="x" style="font-size:13px" onclick="tg('+i+')">'+(on?'Disconnect':'Reconnect')+'</button></div>'+(n.cr?Object.keys(n.cr).map(function(k){return cb(k,n.cr[k])}).join(''):'')+'</div>'}))+'<p class="note">Preview shows sample IDs and a sample token. In the live app they come from Meta automatically.</p>'+R('Webhook settings','webhook');
+ return [TB('WhatsApp Connection',D.acct?'home':null),h]}
+var _S2=SCR;SCR=function(t){if(t==='signup')return [TB('Create Account'),sec('Welcome to Chat Messa',f('an','Your name')+f('ab','Business name')+f('ae','Email')+'<input class="in" id="f_apw" type="password" placeholder="Password (8+ characters)">'+bt('Create account','ca()')+'<p class="note">Next you connect WhatsApp with Facebook. Preview does not create real accounts.</p>')];var r=_S2(t);if(t==='numbers')r[1]=r[1].replace(/<input class="in" id="f_fbn"[^>]*>/,'');return r};
+var _d2=draw;draw=function(){_d2();document.getElementById('nv').style.display=S.tab==='signup'?'none':''};
+if(!D.acct)S.tab='signup';
+draw();
+</script></body></html>
