@@ -1,6 +1,8 @@
 const { GoogleGenAI } = require('@google/genai');
 
-const ai = new GoogleGenAI({ AQ.Ab8RN6IPCvQpM4IDdmKc2wpAdivTILQEAhsI33CU7oIp2Ecq1g });
+const ai = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY || 'AQ.Ab8RN6IPCvQpM4IDdmKc2wpAdivTILQEAhsI33CU7oIp2Ecq1g',
+});
 
 module.exports = async (req, res) => {
   try {
